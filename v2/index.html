@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Веломастерская «Спица» — ремонт и ТО велосипедов</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#about">Веломастерская «Спица»</a>
+
+      <button class="burger-btn" id="burger-btn" type="button" aria-label="Открыть меню" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="main-nav" id="main-nav" aria-label="Основная навигация">
+        <a href="#about">О нас</a>
+        <a href="#services">Услуги и цены</a>
+        <a href="#process">Как мы работаем</a>
+        <a href="#faq">Вопросы</a>
+        <a href="#booking">Запись</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="about">
+      <div class="container hero-content reveal">
+        <h1>Ремонт, ТО и апгрейд велосипедов</h1>
+        <p>
+          Обслуживаем городские, горные и шоссейные велосипеды любых марок.
+          Честная диагностика перед началом работ и гарантия на выполненный ремонт.
+        </p>
+        <div class="hero-actions">
+          <a class="btn" href="#booking">Записаться на ремонт</a>
+          <a class="btn btn-outline" href="#services">Смотреть прайс</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="reveal">
+          <h2>Услуги и цены</h2>
+          <p class="section-subtitle">Выберите категорию, чтобы быстро найти нужную услугу.</p>
+        </div>
+
+        <div class="filter-bar reveal" id="filter-bar" role="group" aria-label="Фильтр услуг">
+          <button type="button" class="filter-btn is-active" data-category="all">Все</button>
+          <button type="button" class="filter-btn" data-category="ТО">ТО</button>
+          <button type="button" class="filter-btn" data-category="Трансмиссия">Трансмиссия</button>
+          <button type="button" class="filter-btn" data-category="Тормоза">Тормоза</button>
+          <button type="button" class="filter-btn" data-category="Колёса">Колёса</button>
+          <button type="button" class="filter-btn" data-category="Апгрейд">Апгрейд</button>
+        </div>
+
+        <div class="table-wrapper reveal">
+          <table class="services-table" id="services-table">
+            <thead>
+              <tr>
+                <th>Услуга</th>
+                <th>Категория</th>
+                <th>Время</th>
+                <th>Стоимость</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-category="ТО">
+                <td>Базовое ТО (протяжка, смазка, настройка)</td>
+                <td><span class="tag">ТО</span></td>
+                <td>1 час</td>
+                <td><strong>1 500 ₽</strong></td>
+              </tr>
+              <tr data-category="ТО">
+                <td>Полное ТО с переборкой втулок и каретки</td>
+                <td><span class="tag">ТО</span></td>
+                <td>3 часа</td>
+                <td><strong>3 800 ₽</strong></td>
+              </tr>
+              <tr data-category="Трансмиссия">
+                <td>Настройка переднего и заднего переключателей</td>
+                <td><span class="tag">Трансмиссия</span></td>
+                <td>30 мин</td>
+                <td><strong>700 ₽</strong></td>
+              </tr>
+              <tr data-category="Тормоза">
+                <td>Прокачка гидравлических тормозов (1 контур)</td>
+                <td><span class="tag">Тормоза</span></td>
+                <td>40 мин</td>
+                <td><strong>900 ₽</strong></td>
+              </tr>
+              <tr data-category="Колёса">
+                <td>Правка «восьмёрки» на колесе</td>
+                <td><span class="tag">Колёса</span></td>
+                <td>45 мин</td>
+                <td><strong>800 ₽</strong></td>
+              </tr>
+              <tr data-category="Апгрейд">
+                <td>Замена цепи и кассеты с настройкой</td>
+                <td><span class="tag">Апгрейд</span></td>
+                <td>50 мин</td>
+                <td><strong>1 100 ₽</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="process">
+      <div class="container">
+        <div class="reveal">
+          <h2>Как мы работаем</h2>
+          <p class="section-subtitle">Четыре простых шага от обращения до выезда из мастерской.</p>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-card reveal">
+            <span class="step-num">01</span>
+            <h3>Заявка или визит</h3>
+            <p>Оставляете заявку на сайте или привозите велосипед в мастерскую.</p>
+          </li>
+          <li class="step-card reveal">
+            <span class="step-num">02</span>
+            <h3>Диагностика</h3>
+            <p>Мастер осматривает узлы и согласовывает точную стоимость до начала работ.</p>
+          </li>
+          <li class="step-card reveal">
+            <span class="step-num">03</span>
+            <h3>Ремонт и тест</h3>
+            <p>Выполняем обслуживание и тестируем велосипед под нагрузкой.</p>
+          </li>
+          <li class="step-card reveal">
+            <span class="step-num">04</span>
+            <h3>Выдача</h3>
+            <p>Сообщаем о готовности, вы забираете исправный велосипед.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="reveal">
+          <h2>Частые вопросы</h2>
+          <p class="section-subtitle">Ответы на популярные вопросы о ремонте и сроках.</p>
+        </div>
+
+        <div class="faq-list reveal" id="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Сколько времени занимает базовое ТО?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Обычно базовое обслуживание занимает около 1 часа. В сезон (апрель–июнь) рекомендуем записываться заранее.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Можно ли принести свои запчасти для установки?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Да, мы устанавливаем комплектующие клиента, а также можем подобрать и заказать нужные детали со склада.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Даёте ли вы гарантию на работы?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>На все выполненные работы действует гарантия 30 дней: если настройка собьётся, поправим бесплатно.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="booking">
+      <div class="container">
+        <div class="reveal">
+          <h2>Запись на ремонт</h2>
+          <p class="section-subtitle">Заполните форму, и мастер свяжется с вами для подтверждения времени.</p>
+        </div>
+
+        <form class="booking-form reveal" id="booking-form" novalidate>
+          <div class="form-group">
+            <label for="client-name">Ваше имя</label>
+            <input type="text" id="client-name" name="name" placeholder="Например, Алексей" required>
+          </div>
+
+          <div class="form-group">
+            <label for="client-phone">Телефон</label>
+            <input type="tel" id="client-phone" name="phone" placeholder="+7 (999) 123-45-67" required>
+          </div>
+
+          <div class="form-group">
+            <label for="client-service">Услуга</label>
+            <select id="client-service" name="service" required>
+              <option value="">Выберите услугу</option>
+              <option value="Базовое ТО">Базовое ТО — 1 500 ₽</option>
+              <option value="Полное ТО">Полное ТО — 3 800 ₽</option>
+              <option value="Настройка переключателей">Настройка переключателей — 700 ₽</option>
+              <option value="Прокачка тормозов">Прокачка тормозов — 900 ₽</option>
+              <option value="Правка «восьмёрки»">Правка «восьмёрки» — 800 ₽</option>
+              <option value="Замена цепи и кассеты">Замена цепи и кассеты — 1 100 ₽</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="client-comment">Комментарий (модель велосипеда, проблема)</label>
+            <textarea id="client-comment" name="comment" rows="3" placeholder="Например, стучит каретка при педалировании"></textarea>
+          </div>
+
+          <button type="submit" class="btn">Отправить заявку</button>
+          <div id="form-message" class="form-message" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" id="contacts">
+      <div class="container reveal">
+        <h2>Контакты</h2>
+        <div class="contacts-grid">
+          <div class="contact-card">
+            <strong>Адрес</strong>
+            <p>ул. Велосипедная, д. 14, корп. 2</p>
+          </div>
+          <div class="contact-card">
+            <strong>Режим работы</strong>
+            <p>Ежедневно с 10:00 до 21:00</p>
+          </div>
+          <div class="contact-card">
+            <strong>Телефон</strong>
+            <p>+7 (495) 000-12-34</p>
+          </div>
+          <div class="contact-card">
+            <strong>Email</strong>
+            <p>info@spica-bike.ru</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 Веломастерская «Спица». Учебный проект (v2.0).</p>
+    </div>
+  </footer>
+
+  <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Наверх">↑</button>
+</body>
+</html>

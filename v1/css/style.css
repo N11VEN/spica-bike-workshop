@@ -1,0 +1,182 @@
+/* Базовые стили v1.0: без анимаций, переходов и визуальных эффектов */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #222222;
+  background-color: #ffffff;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* Шапка */
+.site-header {
+  background-color: #f4f4f4;
+  border-bottom: 1px solid #dddddd;
+  padding: 16px 0;
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.main-nav {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.main-nav a {
+  color: #1f6feb;
+  text-decoration: none;
+}
+
+/* Главный блок */
+.hero {
+  background-color: #eef3f8;
+  padding: 48px 0;
+  border-bottom: 1px solid #dddddd;
+}
+
+.hero h1 {
+  margin-top: 0;
+  margin-bottom: 12px;
+  font-size: 32px;
+}
+
+.hero p {
+  max-width: 640px;
+  margin-bottom: 20px;
+}
+
+/* Кнопка */
+.btn {
+  display: inline-block;
+  padding: 10px 18px;
+  background-color: #1f6feb;
+  color: #ffffff;
+  text-decoration: none;
+  border: none;
+  border-radius: 4px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+/* Секции */
+.section {
+  padding: 40px 0;
+}
+
+.section-alt {
+  background-color: #f8f9fa;
+  border-top: 1px solid #eeeeee;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.section h2 {
+  margin-top: 0;
+  margin-bottom: 8px;
+  font-size: 24px;
+}
+
+.section-subtitle {
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: #555555;
+}
+
+/* Таблица услуг */
+.services-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #ffffff;
+}
+
+.services-table th,
+.services-table td {
+  border: 1px solid #dddddd;
+  padding: 10px 12px;
+  text-align: left;
+}
+
+.services-table th {
+  background-color: #f1f3f5;
+}
+
+/* Список этапов работы */
+.steps-list {
+  padding-left: 20px;
+  margin: 0;
+}
+
+.steps-list li {
+  margin-bottom: 10px;
+}
+
+/* Форма записи */
+.booking-form {
+  max-width: 520px;
+}
+
+.form-group {
+  margin-bottom: 14px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: bold;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #cccccc;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 15px;
+}
+
+.form-message {
+  margin-top: 12px;
+  font-weight: bold;
+}
+
+.form-message--success {
+  color: #1a7f37;
+}
+
+.form-message--error {
+  color: #cf222e;
+}
+
+/* Подвал */
+.site-footer {
+  background-color: #f4f4f4;
+  border-top: 1px solid #dddddd;
+  padding: 20px 0;
+  text-align: center;
+  color: #555555;
+  font-size: 14px;
+}

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Веломастерская «Спица» — ремонт и ТО велосипедов</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo">Веломастерская «Спица»</div>
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="#about">О нас</a>
+        <a href="#services">Услуги и цены</a>
+        <a href="#process">Как мы работаем</a>
+        <a href="#booking">Запись</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="about">
+      <div class="container">
+        <h1>Ремонт, ТО и апгрейд велосипедов</h1>
+        <p>
+          Обслуживаем городские, горные и шоссейные велосипеды любых марок.
+          Честная диагностика перед началом работ и гарантия на выполненный ремонт.
+        </p>
+        <a class="btn" href="#booking">Записаться на ремонт</a>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <h2>Услуги и цены</h2>
+        <p class="section-subtitle">Базовый прайс-лист на основные виды работ.</p>
+
+        <table class="services-table">
+          <thead>
+            <tr>
+              <th>Услуга</th>
+              <th>Категория</th>
+              <th>Время</th>
+              <th>Стоимость</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Базовое ТО (протяжка, смазка, настройка)</td>
+              <td>ТО</td>
+              <td>1 час</td>
+              <td>1 500 ₽</td>
+            </tr>
+            <tr>
+              <td>Полное ТО с переборкой втулок и каретки</td>
+              <td>ТО</td>
+              <td>3 часа</td>
+              <td>3 800 ₽</td>
+            </tr>
+            <tr>
+              <td>Настройка переднего и заднего переключателей</td>
+              <td>Трансмиссия</td>
+              <td>30 мин</td>
+              <td>700 ₽</td>
+            </tr>
+            <tr>
+              <td>Прокачка гидравлических тормозов (1 контур)</td>
+              <td>Тормоза</td>
+              <td>40 мин</td>
+              <td>900 ₽</td>
+            </tr>
+            <tr>
+              <td>Правка «восьмёрки» на колесе</td>
+              <td>Колёса</td>
+              <td>45 мин</td>
+              <td>800 ₽</td>
+            </tr>
+            <tr>
+              <td>Замена цепи и кассеты с настройкой</td>
+              <td>Апгрейд</td>
+              <td>50 мин</td>
+              <td>1 100 ₽</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="process">
+      <div class="container">
+        <h2>Как мы работаем</h2>
+        <ol class="steps-list">
+          <li>
+            <strong>1. Заявка или визит:</strong> оставляете заявку на сайте или привозите велосипед в мастерскую.
+          </li>
+          <li>
+            <strong>2. Диагностика:</strong> мастер осматривает узлы и согласовывает точную стоимость до начала работ.
+          </li>
+          <li>
+            <strong>3. Ремонт:</strong> выполняем обслуживание и тестируем велосипед под нагрузкой.
+          </li>
+          <li>
+            <strong>4. Выдача:</strong> сообщаем о готовности, вы забираете исправный велосипед.
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="booking">
+      <div class="container">
+        <h2>Запись на ремонт</h2>
+        <p class="section-subtitle">Заполните форму, и мастер свяжется с вами для подтверждения времени.</p>
+
+        <form class="booking-form" id="booking-form" novalidate>
+          <div class="form-group">
+            <label for="client-name">Ваше имя</label>
+            <input type="text" id="client-name" name="name" placeholder="Например, Алексей" required>
+          </div>
+
+          <div class="form-group">
+            <label for="client-phone">Телефон</label>
+            <input type="tel" id="client-phone" name="phone" placeholder="+7 (999) 123-45-67" required>
+          </div>
+
+          <div class="form-group">
+            <label for="client-service">Услуга</label>
+            <select id="client-service" name="service" required>
+              <option value="">Выберите услугу</option>
+              <option value="Базовое ТО">Базовое ТО — 1 500 ₽</option>
+              <option value="Полное ТО">Полное ТО — 3 800 ₽</option>
+              <option value="Настройка переключателей">Настройка переключателей — 700 ₽</option>
+              <option value="Прокачка тормозов">Прокачка тормозов — 900 ₽</option>
+              <option value="Правка «восьмёрки»">Правка «восьмёрки» — 800 ₽</option>
+              <option value="Замена цепи и кассеты">Замена цепи и кассеты — 1 100 ₽</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="client-comment">Комментарий (модель велосипеда, проблема)</label>
+            <textarea id="client-comment" name="comment" rows="3" placeholder="Например, стучит каретка при педалировании"></textarea>
+          </div>
+
+          <button type="submit" class="btn">Отправить заявку</button>
+          <div id="form-message" class="form-message" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="contacts">
+      <div class="container">
+        <h2>Контакты</h2>
+        <p><strong>Адрес:</strong> ул. Велосипедная, д. 14, корп. 2</p>
+        <p><strong>Режим работы:</strong> Ежедневно с 10:00 до 21:00</p>
+        <p><strong>Телефон:</strong> +7 (495) 000-12-34</p>
+        <p><strong>Email:</strong> info@spica-bike.ru</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 Веломастерская «Спица». Учебный проект.</p>
+    </div>
+  </footer>
+</body>
+</html>
