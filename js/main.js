@@ -1,23 +1,24 @@
-// Логика v2.0: анимации появления, фильтрация услуг, FAQ, мобильное меню и кнопка «Наверх»
+// Логика главной страницы v3.0: динамический рендеринг из localStorage и сохранение заявок
 
 document.addEventListener('DOMContentLoaded', function () {
   initHeaderAndScrollTop();
   initMobileMenu();
   initScrollReveal();
-  initServiceFilter();
   initFaqAccordion();
+  renderServicesSection();
+  populateServiceSelect();
   initBookingForm();
 });
 
-// Подсветка шапки и отображение кнопки «Наверх» при прокрутке
+let currentCategory = 'all';
+
 function initHeaderAndScrollTop() {
   const header = document.getElementById('site-header');
   const scrollTopBtn = document.getElementById('scroll-top-btn');
 
   window.addEventListener('scroll', function () {
-    const isScrolled = window.scrollY > 40;
     if (header) {
-      header.classList.toggle('is-scrolled', isScrolled);
+      header.classList.toggle('is-scrolled', window.scrollY > 40);
     }
     if (scrollTopBtn) {
       scrollTopBtn.classList.toggle('is-visible', window.scrollY > 300);
@@ -31,7 +32,6 @@ function initHeaderAndScrollTop() {
   }
 }
 
-// Мобильное бургер-меню
 function initMobileMenu() {
   const burgerBtn = document.getElementById('burger-btn');
   const nav = document.getElementById('main-nav');
@@ -45,7 +45,6 @@ function initMobileMenu() {
     burgerBtn.setAttribute('aria-expanded', String(isOpen));
   });
 
-  // Закрываем меню при переходе по пункту навигации
   nav.querySelectorAll('a').forEach(function (link) {
     link.addEventListener('click', function () {
       nav.classList.remove('is-open');
@@ -54,7 +53,6 @@ function initMobileMenu() {
   });
 }
 
-// Плавное появление блоков при попадании в область видимости
 function initScrollReveal() {
   const revealElements = document.querySelectorAll('.reveal');
 
@@ -74,7 +72,7 @@ function initScrollReveal() {
         }
       });
     },
-    { threshold: 0.12 }
+    { threshold: 0.1 }
   );
 
   revealElements.forEach(function (el) {
@@ -82,36 +80,6 @@ function initScrollReveal() {
   });
 }
 
-// Фильтрация таблицы услуг по категориям
-function initServiceFilter() {
-  const filterBar = document.getElementById('filter-bar');
-  const rows = document.querySelectorAll('#services-table tbody tr');
-
-  if (!filterBar || rows.length === 0) {
-    return;
-  }
-
-  filterBar.addEventListener('click', function (event) {
-    const btn = event.target.closest('.filter-btn');
-    if (!btn) {
-      return;
-    }
-
-    const selectedCategory = btn.dataset.category;
-
-    filterBar.querySelectorAll('.filter-btn').forEach(function (b) {
-      b.classList.remove('is-active');
-    });
-    btn.classList.add('is-active');
-
-    rows.forEach(function (row) {
-      const matches = selectedCategory === 'all' || row.dataset.category === selectedCategory;
-      row.classList.toggle('is-hidden', !matches);
-    });
-  });
-}
-
-// Аккордеон для блока частых вопросов
 function initFaqAccordion() {
   const faqList = document.getElementById('faq-list');
   if (!faqList) {
@@ -130,7 +98,154 @@ function initFaqAccordion() {
   });
 }
 
-// Валидация и отправка формы записи
+// Рендеринг фильтров и карточек услуг из localStorage
+function renderServicesSection() {
+  const services = window.SpicaStorage.getServices();
+  renderCategoryFilters(services);
+  renderServiceCards(services);
+}
+
+function renderCategoryFilters(services) {
+  const filterBar = document.getElementById('filter-bar');
+  if (!filterBar) {
+    return;
+  }
+
+  const categories = ['all'];
+  services.forEach(function (srv) {
+    if (categories.indexOf(srv.category) === -1) {
+      categories.push(srv.category);
+    }
+  });
+
+  filterBar.innerHTML = '';
+
+  categories.forEach(function (cat) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'filter-btn' + (cat === currentCategory ? ' is-active' : '');
+    btn.textContent = cat === 'all' ? 'Все' : cat;
+    btn.addEventListener('click', function () {
+      currentCategory = cat;
+      renderCategoryFilters(services);
+      renderServiceCards(services);
+    });
+    filterBar.appendChild(btn);
+  });
+}
+
+function renderServiceCards(services) {
+  const grid = document.getElementById('services-grid');
+  if (!grid) {
+    return;
+  }
+
+  const filtered =
+    currentCategory === 'all'
+      ? services
+      : services.filter(function (srv) {
+          return srv.category === currentCategory;
+        });
+
+  grid.innerHTML = '';
+
+  if (filtered.length === 0) {
+    const empty = document.createElement('p');
+    empty.className = 'muted-text';
+    empty.textContent = 'В этой категории пока нет услуг.';
+    grid.appendChild(empty);
+    return;
+  }
+
+  filtered.forEach(function (srv) {
+    const card = document.createElement('article');
+    card.className = 'service-card';
+
+    const top = document.createElement('div');
+    top.className = 'service-card-top';
+
+    const tag = document.createElement('span');
+    tag.className = 'tag';
+    tag.textContent = srv.category;
+
+    const duration = document.createElement('span');
+    duration.className = 'service-duration';
+    duration.textContent = srv.duration;
+
+    top.appendChild(tag);
+    top.appendChild(duration);
+
+    const title = document.createElement('h3');
+    title.textContent = srv.name;
+
+    const desc = document.createElement('p');
+    desc.className = 'service-desc';
+    desc.textContent = srv.description || 'Профессиональное обслуживание в мастерской.';
+
+    const bottom = document.createElement('div');
+    bottom.className = 'service-card-bottom';
+
+    const price = document.createElement('span');
+    price.className = 'service-price';
+    price.textContent = window.SpicaStorage.formatPrice(srv.price);
+
+    const bookBtn = document.createElement('button');
+    bookBtn.type = 'button';
+    bookBtn.className = 'btn btn-outline btn-sm';
+    bookBtn.textContent = 'Записаться';
+    bookBtn.addEventListener('click', function () {
+      selectServiceAndScroll(srv.name);
+    });
+
+    bottom.appendChild(price);
+    bottom.appendChild(bookBtn);
+
+    card.appendChild(top);
+    card.appendChild(title);
+    card.appendChild(desc);
+    card.appendChild(bottom);
+
+    grid.appendChild(card);
+  });
+}
+
+// Подставляем выбранную услугу в форму и плавно прокручиваем к ней
+function selectServiceAndScroll(serviceName) {
+  const select = document.getElementById('client-service');
+  const bookingSection = document.getElementById('booking');
+
+  if (select) {
+    select.value = serviceName;
+  }
+  if (bookingSection) {
+    bookingSection.scrollIntoView({ behavior: 'smooth' });
+  }
+}
+
+// Заполнение выпадающего списка услуг в форме записи
+function populateServiceSelect() {
+  const select = document.getElementById('client-service');
+  if (!select) {
+    return;
+  }
+
+  const services = window.SpicaStorage.getServices();
+  select.innerHTML = '';
+
+  const placeholder = document.createElement('option');
+  placeholder.value = '';
+  placeholder.textContent = 'Выберите услугу';
+  select.appendChild(placeholder);
+
+  services.forEach(function (srv) {
+    const option = document.createElement('option');
+    option.value = srv.name;
+    option.textContent = srv.name + ' — ' + window.SpicaStorage.formatPrice(srv.price);
+    select.appendChild(option);
+  });
+}
+
+// Отправка формы и сохранение заявки в localStorage
 function initBookingForm() {
   const form = document.getElementById('booking-form');
   const messageBox = document.getElementById('form-message');
@@ -145,6 +260,7 @@ function initBookingForm() {
     const name = document.getElementById('client-name').value.trim();
     const phone = document.getElementById('client-phone').value.trim();
     const service = document.getElementById('client-service').value;
+    const comment = document.getElementById('client-comment').value.trim();
 
     messageBox.className = 'form-message';
 
@@ -154,8 +270,15 @@ function initBookingForm() {
       return;
     }
 
+    window.SpicaStorage.addBooking({
+      name: name,
+      phone: phone,
+      service: service,
+      comment: comment
+    });
+
     messageBox.textContent =
-      'Спасибо, ' + name + '! Ваша заявка на услугу «' + service + '» принята.';
+      'Спасибо, ' + name + '! Заявка на «' + service + '» сохранена и уже видна в админ-панели.';
     messageBox.classList.add('form-message--success');
     form.reset();
   });
