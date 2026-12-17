@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Админ-панель — Веломастерская «Спица»</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/storage.js" defer></script>
+  <script src="js/admin.js" defer></script>
+</head>
+<body class="admin-body">
+  <header class="site-header is-scrolled">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">
+        <span class="logo-mark">⚙</span>
+        <span>СПИЦА · Админ-панель</span>
+      </a>
+
+      <div class="admin-header-actions">
+        <button type="button" class="btn btn-ghost btn-sm" id="reset-services-btn">Сбросить услуги</button>
+        <a href="index.html" class="btn btn-primary btn-sm">← На сайт</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <!-- Сводная статистика -->
+      <div class="admin-stats" id="admin-stats">
+        <div class="admin-stat-card">
+          <span class="admin-stat-label">Всего заявок</span>
+          <strong class="admin-stat-value" id="stat-total-bookings">0</strong>
+        </div>
+        <div class="admin-stat-card">
+          <span class="admin-stat-label">Новых заявок</span>
+          <strong class="admin-stat-value accent-text" id="stat-new-bookings">0</strong>
+        </div>
+        <div class="admin-stat-card">
+          <span class="admin-stat-label">В работе</span>
+          <strong class="admin-stat-value" id="stat-progress-bookings">0</strong>
+        </div>
+        <div class="admin-stat-card">
+          <span class="admin-stat-label">Услуг в прайсе</span>
+          <strong class="admin-stat-value" id="stat-total-services">0</strong>
+        </div>
+      </div>
+
+      <!-- Переключатель вкладок -->
+      <div class="admin-tabs" role="tablist">
+        <button type="button" class="tab-btn is-active" data-tab="bookings">Заявки клиентов</button>
+        <button type="button" class="tab-btn" data-tab="services">Услуги и цены</button>
+      </div>
+
+      <!-- Вкладка 1: Заявки клиентов -->
+      <section class="tab-panel is-active" id="tab-bookings">
+        <div class="panel-header">
+          <h2>Входящие заявки</h2>
+          <div class="filter-bar" id="booking-status-filter">
+            <button type="button" class="filter-btn is-active" data-status="all">Все</button>
+            <button type="button" class="filter-btn" data-status="Новая">Новая</button>
+            <button type="button" class="filter-btn" data-status="В работе">В работе</button>
+            <button type="button" class="filter-btn" data-status="Готово">Готово</button>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="services-table admin-table">
+            <thead>
+              <tr>
+                <th>Дата</th>
+                <th>Клиент</th>
+                <th>Услуга и комментарий</th>
+                <th>Статус</th>
+                <th>Действие</th>
+              </tr>
+            </thead>
+            <tbody id="bookings-table-body">
+              <!-- Заявки рендерятся в admin.js -->
+            </tbody>
+          </table>
+        </div>
+        <p class="empty-state is-hidden" id="bookings-empty">Заявок с выбранным статусом пока нет.</p>
+      </section>
+
+      <!-- Вкладка 2: Управление услугами -->
+      <section class="tab-panel" id="tab-services">
+        <div class="admin-services-layout">
+          <form class="admin-form" id="service-form">
+            <h2 id="service-form-title">Добавить услугу</h2>
+            <input type="hidden" id="service-id">
+
+            <div class="form-group">
+              <label for="service-name">Название услуги</label>
+              <input type="text" id="service-name" placeholder="Например, Сборка колеса" required>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="service-category">Категория</label>
+                <select id="service-category" required>
+                  <option value="ТО">ТО</option>
+                  <option value="Трансмиссия">Трансмиссия</option>
+                  <option value="Тормоза">Тормоза</option>
+                  <option value="Колёса">Колёса</option>
+                  <option value="Апгрейд">Апгрейд</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="service-duration">Время работы</label>
+                <input type="text" id="service-duration" placeholder="1 час" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="service-price">Цена (₽)</label>
+              <input type="number" id="service-price" min="0" step="50" placeholder="1500" required>
+            </div>
+
+            <div class="form-group">
+              <label for="service-description">Краткое описание</label>
+              <textarea id="service-description" rows="3" placeholder="Что входит в услугу"></textarea>
+            </div>
+
+            <div class="admin-form-actions">
+              <button type="submit" class="btn btn-primary" id="service-submit-btn">Сохранить услугу</button>
+              <button type="button" class="btn btn-outline is-hidden" id="service-cancel-btn">Отмена</button>
+            </div>
+          </form>
+
+          <div class="admin-services-list">
+            <h2>Текущий прайс-лист</h2>
+            <div class="table-wrapper">
+              <table class="services-table admin-table">
+                <thead>
+                  <tr>
+                    <th>Услуга</th>
+                    <th>Категория</th>
+                    <th>Время</th>
+                    <th>Цена</th>
+                    <th>Действия</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-services-body">
+                  <!-- Услуги рендерятся в admin.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

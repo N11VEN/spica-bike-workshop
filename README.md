@@ -1,10 +1,21 @@
-# Веломастерская «Спица» — Версия 2.0 (`v2.0`)
+# Веломастерская «Спица»
 
-**Демо-версия в браузере:** https://n11ven.github.io/spica-bike-workshop/v2/
+Учебный веб-проект на чистом **HTML5, CSS3 и Vanilla JavaScript** без фреймворков и сборщиков. Открывается локально в любом браузере (достаточно открыть `index.html`).
 
-Развитие первой версии: плавный скролл, CSS-переходы, hover-эффекты, анимация появления блоков (`IntersectionObserver`), фильтрация услуг, FAQ-аккордеон, мобильное меню и кнопка «Наверх».
+## Живые демо-версии (GitHub Pages)
+- **v1.0 (базовая):** https://n11ven.github.io/spica-bike-workshop/v1/ · [Код тега v1.0](https://github.com/N11VEN/spica-bike-workshop/tree/v1.0)
+- **v2.0 (анимации и интерактивность):** https://n11ven.github.io/spica-bike-workshop/v2/ · [Код тега v2.0](https://github.com/N11VEN/spica-bike-workshop/tree/v2.0)
+- **v3.0 (редизайн + админка):** https://n11ven.github.io/spica-bike-workshop/ · [Админ-панель](https://n11ven.github.io/spica-bike-workshop/admin.html) · [Код тега v3.0](https://github.com/N11VEN/spica-bike-workshop/tree/v3.0)
 
-### Все версии проекта
-- **v1.0:** [Живое демо](https://n11ven.github.io/spica-bike-workshop/v1/) · [Код](https://github.com/N11VEN/spica-bike-workshop/tree/v1.0)
-- **v2.0 (текущая):** [Живое демо](https://n11ven.github.io/spica-bike-workshop/v2/)
-- **v3.0:** [Живое демо](https://n11ven.github.io/spica-bike-workshop/) · [Админ-панель](https://n11ven.github.io/spica-bike-workshop/admin.html) · [Код](https://github.com/N11VEN/spica-bike-workshop/tree/v3.0)
+## Эволюция проекта (теги Git)
+- **`v1.0`** — базовая статическая страница: семантическая вёрстка, таблица услуг, простая форма записи без анимаций и визуальных эффектов.
+- **`v2.0`** — добавлены плавный скролл, CSS-переходы, hover-эффекты, анимации появления (`IntersectionObserver`), фильтрация услуг, FAQ-аккордеон и мобильное меню.
+- **`v3.0`** — редизайн интерфейса (тёмный индустриальный стиль с оранжевым акцентом, карточная сетка услуг), общий слой хранения данных в `localStorage` (`js/storage.js`) и рабочая админ-панель (`admin.html`) для управления услугами, ценами и заявками.
+
+## Быстрый запуск локально
+1. Откройте `index.html` в браузере.
+2. Заполните форму записи на ремонт — заявка сохранится в `localStorage`.
+3. Перейдите в `admin.html` («Админ-панель» в шапке или подвале), чтобы обработать заявки или изменить прайс-лист.
+
+## Документация
+Подробное техническое задание находится в файле [TZ.md](TZ.md).
